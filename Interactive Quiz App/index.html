@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#667eea,#764ba2)}
+form{background:#fff;padding:20px;width:300px;border-radius:8px;box-shadow:0 5px 15px rgba(0,0,0,.2)}
+input{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:5px}
+input:focus{border-color:#667eea;outline:none}
+small{color:red;font-size:12px}
+button{width:48%;padding:8px;margin-top:10px;border:none;border-radius:5px;cursor:pointer}
+.submit{background:#667eea;color:#fff}
+.cancel{background:#eee}
+button:hover{opacity:.9}
+.success{color:green;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+
+<form id="f">
+<h3>Register</h3>
+
+<input type="text" id="name" placeholder="Name">
+<small id="nErr"></small>
+
+<input type="email" id="email" placeholder="Email">
+<small id="eErr"></small>
+
+<input type="password" id="pass" placeholder="Password">
+<small id="pErr"></small>
+
+<input type="password" id="cpass" placeholder="Confirm Password">
+<small id="cErr"></small>
+
+<div style="display:flex;justify-content:space-between">
+<button class="submit">Submit</button>
+<button type="button" class="cancel" onclick="f.reset()">Cancel</button>
+</div>
+
+<p id="msg" class="success"></p>
+</form>
+
+<script>
+f.onsubmit=e=>{
+e.preventDefault();
+nErr.textContent=eErr.textContent=pErr.textContent=cErr.textContent=msg.textContent="";
+let ok=true;
+
+if(name.value.length<3){nErr.textContent="Min 3 chars";ok=false}
+if(!/^\S+@\S+\.\S+$/.test(email.value)){eErr.textContent="Invalid email";ok=false}
+if(!/^(?=.*[A-Z])(?=.*\d).{8,}$/.test(pass.value)){
+pErr.textContent="8 chars, 1 uppercase, 1 number";ok=false}
+if(pass.value!==cpass.value){cErr.textContent="Passwords not match";ok=false}
+
+if(ok){msg.textContent="Registration Successful 🎉";f.reset()}
+}
+</script>
+
+</body>
+</html>
